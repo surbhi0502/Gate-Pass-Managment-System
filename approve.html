@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visitor Approved - SAIL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: url('About-us_1.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      text-align: center;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 20px;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .qr-code {
+      margin-bottom: 30px;
+    }
+
+    #qrcode {
+      display: inline-block;
+      padding: 10px;
+      background: #fff;
+      border-radius: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #ff5722;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="content">
+    <h1>Visitor Approved!</h1>
+    <p>Welcome to SAIL. Your entry has been successfully approved by the admin.</p>
+    
+    <div class="qr-code">
+      <div id="qrcode"></div>
+      <p style="margin-top: 10px; font-size: 16px;">QR Code Verified by Admin</p>
+    </div>
+    
+    <a href="#" id="downloadBtn" class="btn">Download QR Code</a>
+  </div>
+
+  <!-- Include the QRCode.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // Example data for the visitor
+    const visitorData = "Visitor Name: John Doe\nVisit ID: VST123456\nApproved: Yes";
+
+    // Generate the QR code
+    const qr = new QRCode(document.getElementById("qrcode"), {
+      text: visitorData,
+      width: 200,
+      height: 200,
+      colorDark : "#000000",
+      colorLight : "#ffffff",
+      correctLevel : QRCode.CorrectLevel.H
+    });
+
+    // Allow downloading the QR code as an image
+    document.getElementById("downloadBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+
+      // Find the QR code <img> or <canvas>
+      let qrElement = document.querySelector("#qrcode img");
+      if (!qrElement) {
+        qrElement = document.querySelector("#qrcode canvas");
+      }
+
+      if (qrElement) {
+        let dataURL;
+        if (qrElement.tagName === "IMG") {
+          dataURL = qrElement.src;
+        } else {
+          dataURL = qrElement.toDataURL("image/png");
+        }
+
+        // Create a link and trigger download
+        const link = document.createElement("a");
+        link.href = dataURL;
+        link.download = "visitor_qrcode.png";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+

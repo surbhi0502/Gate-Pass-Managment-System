@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Approval - Visitors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      color: #333;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+
+    .admin-panel {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .admin-panel h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #764ba2;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    th {
+      background: #764ba2;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 600;
+      transition: 0.3s;
+      font-size: 0.9em;
+    }
+
+    .btn-approve {
+      background: #28a745;
+    }
+
+    .btn-approve:hover {
+      background: #218838;
+    }
+
+    .btn-reject {
+      background: #dc3545;
+    }
+
+    .btn-reject:hover {
+      background: #c82333;
+    }
+
+    .qr-container {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .qr-box {
+      display: inline-block;
+      padding: 15px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      table, th, td {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="admin-panel">
+    <h2>Visitor Approval Panel</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Visitor Name</th>
+          <th>Email</th>
+          <th>Purpose</th>
+          <th>Department</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>John Doe</td>
+          <td>john@example.com</td>
+          <td>Meeting</td>
+          <td>H.R.</td>
+          <td>
+            <button class="btn btn-approve" onclick="approveVisitor(this)">Approve</button>
+            <button class="btn btn-reject" onclick="rejectVisitor(this)">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Jane Smith</td>
+          <td>jane@example.com</td>
+          <td>Delivery</td>
+          <td>Business</td>
+          <td>
+            <button class="btn btn-approve" onclick="approveVisitor(this)">Approve</button>
+            <button class="btn btn-reject" onclick="rejectVisitor(this)">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>Ravi</td>
+          <td>ravi@example.com</td>
+          <td>Meeting</td>
+          <td>Computer Science</td>
+          <td>
+            <button class="btn btn-approve" onclick="approveVisitor(this)">Approve</button>
+            <button class="btn btn-reject" onclick="rejectVisitor(this)">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>casy</td>
+          <td>casy@example.com</td>
+          <td>internship</td>
+          <td>Accounts</td>
+          <td>
+            <button class="btn btn-approve" onclick="approveVisitor(this)">Approve</button>
+            <button class="btn btn-reject" onclick="rejectVisitor(this)">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>David</td>
+          <td>David@example.com</td>
+          <td>Sports analogy</td>
+          <td>Sports</td>
+          <td>
+            <button class="btn btn-approve" onclick="approveVisitor(this)">Approve</button>
+            <button class="btn btn-reject" onclick="rejectVisitor(this)">Reject</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="qr-container" id="qrSection" style="display:none;">
+      <h3 id="qrTitle">Visitor QR Code:</h3>
+      <div class="qr-box" id="qrcode"></div>
+    </div>
+  </div>
+
+  <script>
+    function approveVisitor(button) {
+      const row = button.closest('tr');
+      const name = row.cells[0].innerText;
+      const email = row.cells[1].innerText;
+      const purpose = row.cells[2].innerText;
+      const dept = row.cells[3].innerText;
+
+      const visitorInfo = `Name: ${name}\nEmail: ${email}\nPurpose: ${purpose}\nDepartment: ${dept}`;
+
+      alert(`Visitor "${name}" Approved!`);
+      row.style.background = "#d4edda";
+
+      // Clear previous QR code
+      document.getElementById('qrcode').innerHTML = '';
+
+      // Show QR section
+      document.getElementById('qrSection').style.display = 'block';
+
+      // Generate QR code
+      new QRCode(document.getElementById("qrcode"), {
+        text: visitorInfo,
+        width: 200,
+        height: 200,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function rejectVisitor(button) {
+      const row = button.closest('tr');
+      alert(`Visitor "${row.cells[0].innerText}" Rejected!`);
+      row.style.background = "#f8d7da";
+    }
+  </script>
+</body>
+</html>
+
+
+

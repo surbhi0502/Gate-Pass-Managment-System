@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visitor Entry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <div class="logo"> SAIL Visitor Management</div>
+    <ul>
+      <li><a href="https://www.sail.co.in/en/company/about-us">About us</a></li>
+      <li><a href="https://sailcareers.com/">Careers</a></li>
+      <li><a href="admin-approval.html">Admin</a></li>
+    </ul>
+  </nav>
+
+  <div class="form-container">
+    <h2>Visitor Entry Form</h2>
+    <form id="visitorForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="text" id="address" placeholder="Address" required />
+      <input type="text" id="purpose" placeholder="Purpose of Visit" required />
+      <input type="text" id="department" placeholder="Department to Visit" required />
+      <input type="text" id="email" placeholder="email address" required />
+      <button type="submit">  <a href="approve.html">click here for approvel</a>submit </button>
+     
+    </form>
+
+    <div id="qrContainer" style="display:none;">
+      <h3>Visitor QR Code</h3>
+      <div id="qrcode"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="scrit.js"></script>
+</body>
+</html>
+
